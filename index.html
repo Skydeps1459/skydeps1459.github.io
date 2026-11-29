@@ -9,48 +9,247 @@
     <link rel="canonical" href="https://skydeps1459.github.io/Modern-Warfare-4-TACZ-GunPack/">
     <title>正在前往 MW4GunPack</title>
     <style>
-      * { box-sizing: border-box; }
+      :root {
+        --bg: #090b0a;
+        --panel: rgba(15, 20, 17, 0.88);
+        --panel-border: rgba(199, 243, 107, 0.22);
+        --accent: #c7f36b;
+        --accent-dim: rgba(199, 243, 107, 0.12);
+        --accent-glow: rgba(199, 243, 107, 0.28);
+        --text: #eef2e7;
+        --muted: #98a293;
+        --mono: Consolas, "Cascadia Mono", ui-monospace, monospace;
+        --sans: Bahnschrift, "Microsoft YaHei UI", system-ui, -apple-system, sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
       body {
-        display: grid;
-        min-height: 100vh;
+        height: 100%;
+      }
+
+      body {
         margin: 0;
-        color: #eef2e7;
-        background: radial-gradient(circle at 80% 10%, rgba(199, 243, 107, .12), transparent 30rem), #090b0a;
-        font-family: Bahnschrift, "Microsoft YaHei UI", sans-serif;
+        display: grid;
         place-items: center;
+        padding: 24px;
+        color: var(--text);
+        font-family: var(--sans);
+        background-color: var(--bg);
+        background-image:
+          radial-gradient(circle at 82% 14%, rgba(199, 243, 107, 0.14), transparent 34rem),
+          radial-gradient(circle at 14% 88%, rgba(120, 170, 90, 0.08), transparent 28rem),
+          linear-gradient(rgba(199, 243, 107, 0.035) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(199, 243, 107, 0.035) 1px, transparent 1px);
+        background-size: auto, auto, 44px 44px, 44px 44px;
+        overflow-x: hidden;
       }
-      main {
-        width: min(680px, calc(100% - 40px));
-        padding: 48px;
-        border: 1px solid rgba(199, 243, 107, .24);
-        background: #111512;
+
+      .card {
+        position: relative;
+        width: min(680px, 100%);
+        padding: clamp(28px, 5vw, 52px);
+        background: var(--panel);
+        border: 1px solid var(--panel-border);
+        box-shadow:
+          0 24px 70px rgba(0, 0, 0, 0.65),
+          inset 0 1px 0 rgba(255, 255, 255, 0.04);
+        backdrop-filter: blur(12px);
       }
-      p:first-child {
-        color: #c7f36b;
-        font: 11px Consolas, monospace;
-        letter-spacing: .2em;
+
+      .card::before,
+      .card::after {
+        content: "";
+        position: absolute;
+        width: 14px;
+        height: 14px;
+        border-color: var(--accent);
+        border-style: solid;
+        pointer-events: none;
       }
+
+      .card::before {
+        top: -1px;
+        left: -1px;
+        border-width: 2px 0 0 2px;
+      }
+
+      .card::after {
+        right: -1px;
+        bottom: -1px;
+        border-width: 0 2px 2px 0;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin: 0;
+        color: var(--accent);
+        font-family: var(--mono);
+        font-size: 12px;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+      }
+
+      .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--accent);
+        box-shadow: 0 0 12px var(--accent);
+        animation: pulse 1.6s ease-in-out infinite;
+      }
+
       h1 {
-        margin: 18px 0;
-        font-size: clamp(42px, 10vw, 82px);
-        line-height: .95;
+        margin: 20px 0 14px;
+        font-size: clamp(36px, 8vw, 68px);
+        font-weight: 700;
+        line-height: 1.02;
+        letter-spacing: -0.02em;
       }
-      p { color: #9ca597; line-height: 1.7; }
-      a { color: #c7f36b; }
+
+      .desc {
+        margin: 0;
+        color: var(--muted);
+        font-size: 16px;
+        line-height: 1.7;
+      }
+
+      .target-box {
+        margin-top: 26px;
+        padding: 12px 14px;
+        border: 1px solid rgba(255, 255, 255, 0.07);
+        background: rgba(0, 0, 0, 0.34);
+        font-family: var(--mono);
+        font-size: 12px;
+        color: #c5cec0;
+        word-break: break-all;
+      }
+
+      .target-label {
+        display: block;
+        margin-bottom: 4px;
+        color: var(--muted);
+        font-size: 10px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      .progress-track {
+        position: relative;
+        height: 3px;
+        margin-top: 22px;
+        background: rgba(255, 255, 255, 0.08);
+        overflow: hidden;
+      }
+
+      .progress-bar {
+        position: absolute;
+        inset: 0 auto 0 0;
+        width: 42%;
+        background: linear-gradient(90deg, transparent, var(--accent), #e6ffad);
+        animation: sweep 1.4s ease-in-out infinite;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 16px;
+        margin-top: 28px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 22px;
+        background: var(--accent);
+        color: #090b0a;
+        font-family: var(--sans);
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-decoration: none;
+        border: 1px solid var(--accent);
+        transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+      }
+
+      .btn:hover,
+      .btn:focus-visible {
+        transform: translateY(-1px);
+        background: #d5fa82;
+        box-shadow: 0 0 24px var(--accent-glow);
+        outline: none;
+      }
+
+      .hint {
+        color: var(--muted);
+        font-family: var(--mono);
+        font-size: 12px;
+      }
+
+      @keyframes pulse {
+        0%, 100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.45;
+          transform: scale(0.82);
+        }
+      }
+
+      @keyframes sweep {
+        0% {
+          transform: translateX(-100%);
+        }
+        100% {
+          transform: translateX(260%);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .dot,
+        .progress-bar {
+          animation: none;
+        }
+        .progress-bar {
+          width: 100%;
+        }
+      }
     </style>
   </head>
   <body>
-    <main>
-      <p>MW4GUNPACK // REDIRECT</p>
+    <main class="card">
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span>MW4GUNPACK // REDIRECT</p>
       <h1>正在前往枪包主页</h1>
-      <p>如果没有自动跳转，请<a href="https://skydeps1459.github.io/Modern-Warfare-4-TACZ-GunPack/">点击这里</a>。</p>
+      <p class="desc">即将为你跳转至 Modern Warfare 4 TACZ GunPack 官方项目页面。</p>
+      <div class="target-box">
+        <span class="target-label">DESTINATION</span>
+        https://skydeps1459.github.io/Modern-Warfare-4-TACZ-GunPack/
+      </div>
+      <div class="progress-track" aria-hidden="true">
+        <div class="progress-bar"></div>
+      </div>
+      <div class="actions">
+        <a class="btn" id="redirect-link" href="https://skydeps1459.github.io/Modern-Warfare-4-TACZ-GunPack/">
+          立即前往主页 <span aria-hidden="true">→</span>
+        </a>
+        <span class="hint">AUTO-REDIRECTING...</span>
+      </div>
     </main>
     <script>
       const target = new URL("https://skydeps1459.github.io/Modern-Warfare-4-TACZ-GunPack/");
       target.search = window.location.search;
       target.hash = window.location.hash;
+      const link = document.getElementById("redirect-link");
+      if (link) link.href = target.href;
       window.location.replace(target.href);
     </script>
   </body>
 </html>
-

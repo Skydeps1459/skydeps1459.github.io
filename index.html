@@ -32,6 +32,7 @@
       }
 
       body {
+        position: relative;
         margin: 0;
         display: grid;
         place-items: center;
@@ -39,13 +40,29 @@
         color: var(--text);
         font-family: var(--sans);
         background-color: var(--bg);
+        overflow: hidden;
+        perspective: 1000px;
+      }
+
+      .bg-grid {
+        position: fixed;
+        inset: -44px;
+        pointer-events: none;
         background-image:
-          radial-gradient(circle at 82% 14%, rgba(199, 243, 107, 0.14), transparent 34rem),
-          radial-gradient(circle at 14% 88%, rgba(120, 170, 90, 0.08), transparent 28rem),
-          linear-gradient(rgba(199, 243, 107, 0.035) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(199, 243, 107, 0.035) 1px, transparent 1px);
-        background-size: auto, auto, 44px 44px, 44px 44px;
-        overflow-x: hidden;
+          linear-gradient(rgba(199, 243, 107, 0.04) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(199, 243, 107, 0.04) 1px, transparent 1px);
+        background-size: 44px 44px;
+        animation: grid-drift 18s linear infinite;
+      }
+
+      .bg-glow {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background:
+          radial-gradient(circle at 82% 14%, rgba(199, 243, 107, 0.16), transparent 34rem),
+          radial-gradient(circle at 14% 88%, rgba(120, 170, 90, 0.1), transparent 28rem);
+        animation: glow-breathe 6s ease-in-out infinite;
       }
 
       .card {
@@ -58,30 +75,79 @@
           0 24px 70px rgba(0, 0, 0, 0.65),
           inset 0 1px 0 rgba(255, 255, 255, 0.04);
         backdrop-filter: blur(12px);
+        overflow: hidden;
+        transform-style: preserve-3d;
+        transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease;
+        animation: card-enter 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+      }
+
+      .card:hover {
+        border-color: rgba(199, 243, 107, 0.42);
       }
 
       .card::before,
-      .card::after {
+      .card::after,
+      .corners::before,
+      .corners::after {
         content: "";
         position: absolute;
-        width: 14px;
-        height: 14px;
+        width: 16px;
+        height: 16px;
         border-color: var(--accent);
         border-style: solid;
         pointer-events: none;
+        animation: reticle-lock 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
       }
 
       .card::before {
-        top: -1px;
-        left: -1px;
+        top: 0;
+        left: 0;
         border-width: 2px 0 0 2px;
       }
 
       .card::after {
-        right: -1px;
-        bottom: -1px;
+        right: 0;
+        bottom: 0;
         border-width: 0 2px 2px 0;
       }
+
+      .corners {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+      }
+
+      .corners::before {
+        top: 0;
+        right: 0;
+        border-width: 2px 2px 0 0;
+      }
+
+      .corners::after {
+        bottom: 0;
+        left: 0;
+        border-width: 0 0 2px 2px;
+      }
+
+      .scanline {
+        position: absolute;
+        inset: 0 0 auto 0;
+        height: 90px;
+        background: linear-gradient(180deg, transparent, rgba(199, 243, 107, 0.06), transparent);
+        pointer-events: none;
+        animation: scanline-sweep 4.5s ease-in-out infinite;
+      }
+
+      .stagger {
+        animation: fade-up 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+      }
+
+      .stagger-1 { animation-delay: 0.08s; }
+      .stagger-2 { animation-delay: 0.16s; }
+      .stagger-3 { animation-delay: 0.24s; }
+      .stagger-4 { animation-delay: 0.32s; }
+      .stagger-5 { animation-delay: 0.40s; }
+      .stagger-6 { animation-delay: 0.48s; }
 
       .eyebrow {
         display: inline-flex;
@@ -128,6 +194,12 @@
         font-size: 12px;
         color: #c5cec0;
         word-break: break-all;
+        transition: border-color 0.2s ease, background-color 0.2s ease;
+      }
+
+      .target-box:hover {
+        border-color: rgba(199, 243, 107, 0.24);
+        background: rgba(0, 0, 0, 0.46);
       }
 
       .target-label {
@@ -150,9 +222,10 @@
       .progress-bar {
         position: absolute;
         inset: 0 auto 0 0;
-        width: 42%;
+        width: 44%;
         background: linear-gradient(90deg, transparent, var(--accent), #e6ffad);
-        animation: sweep 1.4s ease-in-out infinite;
+        box-shadow: 0 0 12px var(--accent-glow);
+        animation: sweep 1.35s cubic-bezier(0.4, 0, 0.2, 1) infinite;
       }
 
       .actions {
@@ -164,6 +237,7 @@
       }
 
       .btn {
+        position: relative;
         display: inline-flex;
         align-items: center;
         gap: 10px;
@@ -176,21 +250,114 @@
         letter-spacing: 0.04em;
         text-decoration: none;
         border: 1px solid var(--accent);
-        transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+        overflow: hidden;
+        transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.18s ease, background-color 0.18s ease;
+      }
+
+      .btn::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.48) 50%, transparent 75%);
+        transform: translateX(-120%);
+        animation: btn-sheen 3.2s ease-in-out infinite;
+      }
+
+      .btn .arrow {
+        display: inline-block;
+        transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
       }
 
       .btn:hover,
       .btn:focus-visible {
-        transform: translateY(-1px);
+        transform: translateY(-2px);
         background: #d5fa82;
-        box-shadow: 0 0 24px var(--accent-glow);
+        box-shadow: 0 6px 26px var(--accent-glow);
         outline: none;
+      }
+
+      .btn:hover .arrow,
+      .btn:focus-visible .arrow {
+        transform: translateX(4px);
+      }
+
+      .btn:active {
+        transform: translateY(0) scale(0.98);
       }
 
       .hint {
         color: var(--muted);
         font-family: var(--mono);
         font-size: 12px;
+        animation: blink-soft 2s ease-in-out infinite;
+      }
+
+      @keyframes card-enter {
+        from {
+          opacity: 0;
+          transform: translateY(18px) scale(0.975);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      @keyframes fade-up {
+        from {
+          opacity: 0;
+          transform: translateY(12px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes reticle-lock {
+        from {
+          opacity: 0;
+          transform: scale(1.6);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      @keyframes grid-drift {
+        from {
+          transform: translate3d(0, 0, 0);
+        }
+        to {
+          transform: translate3d(44px, 44px, 0);
+        }
+      }
+
+      @keyframes glow-breathe {
+        0%, 100% {
+          opacity: 0.75;
+        }
+        50% {
+          opacity: 1;
+        }
+      }
+
+      @keyframes scanline-sweep {
+        0% {
+          transform: translateY(-100%);
+          opacity: 0;
+        }
+        15% {
+          opacity: 1;
+        }
+        85% {
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(420px);
+          opacity: 0;
+        }
       }
 
       @keyframes pulse {
@@ -199,24 +366,53 @@
           transform: scale(1);
         }
         50% {
-          opacity: 0.45;
-          transform: scale(0.82);
+          opacity: 0.4;
+          transform: scale(0.78);
         }
       }
 
       @keyframes sweep {
         0% {
-          transform: translateX(-100%);
+          transform: translateX(-110%);
         }
         100% {
-          transform: translateX(260%);
+          transform: translateX(250%);
+        }
+      }
+
+      @keyframes btn-sheen {
+        0%, 60% {
+          transform: translateX(-120%);
+        }
+        100% {
+          transform: translateX(120%);
+        }
+      }
+
+      @keyframes blink-soft {
+        0%, 100% {
+          opacity: 0.9;
+        }
+        50% {
+          opacity: 0.45;
         }
       }
 
       @media (prefers-reduced-motion: reduce) {
+        .bg-grid,
+        .bg-glow,
+        .card,
+        .card::before,
+        .card::after,
+        .corners::before,
+        .corners::after,
+        .scanline,
+        .stagger,
         .dot,
-        .progress-bar {
-          animation: none;
+        .progress-bar,
+        .btn::after,
+        .hint {
+          animation: none !important;
         }
         .progress-bar {
           width: 100%;
@@ -225,25 +421,38 @@
     </style>
   </head>
   <body>
-    <main class="card">
-      <p class="eyebrow"><span class="dot" aria-hidden="true"></span>MW4GUNPACK // REDIRECT</p>
-      <h1>正在前往枪包主页</h1>
-      <p class="desc">即将为你跳转至 Modern Warfare 4 TACZ GunPack 官方项目页面。</p>
-      <div class="target-box">
+    <div class="bg-grid" aria-hidden="true"></div>
+    <div class="bg-glow" aria-hidden="true"></div>
+    <main class="card" id="hud-card">
+      <div class="corners" aria-hidden="true"></div>
+      <div class="scanline" aria-hidden="true"></div>
+      <p class="eyebrow stagger stagger-1"><span class="dot" aria-hidden="true"></span>MW4GUNPACK // REDIRECT</p>
+      <h1 class="stagger stagger-2">正在前往枪包主页</h1>
+      <p class="desc stagger stagger-3">即将为你跳转至 Modern Warfare 4 TACZ GunPack 官方项目页面。</p>
+      <div class="target-box stagger stagger-4">
         <span class="target-label">DESTINATION</span>
         https://skydeps1459.github.io/Modern-Warfare-4-TACZ-GunPack/
       </div>
-      <div class="progress-track" aria-hidden="true">
+      <div class="progress-track stagger stagger-5" aria-hidden="true">
         <div class="progress-bar"></div>
       </div>
-      <div class="actions">
+      <div class="actions stagger stagger-6">
         <a class="btn" id="redirect-link" href="https://skydeps1459.github.io/Modern-Warfare-4-TACZ-GunPack/">
-          立即前往主页 <span aria-hidden="true">→</span>
+          立即前往主页 <span class="arrow" aria-hidden="true">→</span>
         </a>
         <span class="hint">AUTO-REDIRECTING...</span>
       </div>
     </main>
     <script>
+      const card = document.getElementById("hud-card");
+      if (card && window.matchMedia("(pointer: fine)").matches && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        window.addEventListener("pointermove", (e) => {
+          const rx = ((e.clientY / window.innerHeight) - 0.5) * -4;
+          const ry = ((e.clientX / window.innerWidth) - 0.5) * 4;
+          card.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+        });
+      }
+
       const target = new URL("https://skydeps1459.github.io/Modern-Warfare-4-TACZ-GunPack/");
       target.search = window.location.search;
       target.hash = window.location.hash;

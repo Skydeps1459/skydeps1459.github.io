@@ -1,464 +1,111 @@
 <!doctype html>
 <html lang="zh-CN">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="robots" content="noindex">
-    <meta name="theme-color" content="#090b0a">
-    <meta http-equiv="refresh" content="0; url=https://skydeps1459.github.io/Modern-Warfare-4-TACZ-Release/">
-    <link rel="canonical" href="https://skydeps1459.github.io/Modern-Warfare-4-TACZ-Release/">
-    <title>正在前往 MW4GunPack</title>
-    <style>
-      :root {
-        --bg: #090b0a;
-        --panel: rgba(15, 20, 17, 0.88);
-        --panel-border: rgba(199, 243, 107, 0.22);
-        --accent: #c7f36b;
-        --accent-dim: rgba(199, 243, 107, 0.12);
-        --accent-glow: rgba(199, 243, 107, 0.28);
-        --text: #eef2e7;
-        --muted: #98a293;
-        --mono: Consolas, "Cascadia Mono", ui-monospace, monospace;
-        --sans: Bahnschrift, "Microsoft YaHei UI", system-ui, -apple-system, sans-serif;
-      }
-
-      * {
-        box-sizing: border-box;
-      }
-
-      html,
-      body {
-        height: 100%;
-      }
-
-      body {
-        position: relative;
-        margin: 0;
-        display: grid;
-        place-items: center;
-        padding: 24px;
-        color: var(--text);
-        font-family: var(--sans);
-        background-color: var(--bg);
-        overflow: hidden;
-        perspective: 1000px;
-      }
-
-      .bg-grid {
-        position: fixed;
-        inset: -44px;
-        pointer-events: none;
-        background-image:
-          linear-gradient(rgba(199, 243, 107, 0.04) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(199, 243, 107, 0.04) 1px, transparent 1px);
-        background-size: 44px 44px;
-        animation: grid-drift 18s linear infinite;
-      }
-
-      .bg-glow {
-        position: fixed;
-        inset: 0;
-        pointer-events: none;
-        background:
-          radial-gradient(circle at 82% 14%, rgba(199, 243, 107, 0.16), transparent 34rem),
-          radial-gradient(circle at 14% 88%, rgba(120, 170, 90, 0.1), transparent 28rem);
-        animation: glow-breathe 6s ease-in-out infinite;
-      }
-
-      .card {
-        position: relative;
-        width: min(680px, 100%);
-        padding: clamp(28px, 5vw, 52px);
-        background: var(--panel);
-        border: 1px solid var(--panel-border);
-        box-shadow:
-          0 24px 70px rgba(0, 0, 0, 0.65),
-          inset 0 1px 0 rgba(255, 255, 255, 0.04);
-        backdrop-filter: blur(12px);
-        overflow: hidden;
-        transform-style: preserve-3d;
-        transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease;
-        animation: card-enter 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
-      }
-
-      .card:hover {
-        border-color: rgba(199, 243, 107, 0.42);
-      }
-
-      .card::before,
-      .card::after,
-      .corners::before,
-      .corners::after {
-        content: "";
-        position: absolute;
-        width: 16px;
-        height: 16px;
-        border-color: var(--accent);
-        border-style: solid;
-        pointer-events: none;
-        animation: reticle-lock 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
-      }
-
-      .card::before {
-        top: 0;
-        left: 0;
-        border-width: 2px 0 0 2px;
-      }
-
-      .card::after {
-        right: 0;
-        bottom: 0;
-        border-width: 0 2px 2px 0;
-      }
-
-      .corners {
-        position: absolute;
-        inset: 0;
-        pointer-events: none;
-      }
-
-      .corners::before {
-        top: 0;
-        right: 0;
-        border-width: 2px 2px 0 0;
-      }
-
-      .corners::after {
-        bottom: 0;
-        left: 0;
-        border-width: 0 0 2px 2px;
-      }
-
-      .scanline {
-        position: absolute;
-        inset: 0 0 auto 0;
-        height: 90px;
-        background: linear-gradient(180deg, transparent, rgba(199, 243, 107, 0.06), transparent);
-        pointer-events: none;
-        animation: scanline-sweep 4.5s ease-in-out infinite;
-      }
-
-      .stagger {
-        animation: fade-up 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
-      }
-
-      .stagger-1 { animation-delay: 0.08s; }
-      .stagger-2 { animation-delay: 0.16s; }
-      .stagger-3 { animation-delay: 0.24s; }
-      .stagger-4 { animation-delay: 0.32s; }
-      .stagger-5 { animation-delay: 0.40s; }
-      .stagger-6 { animation-delay: 0.48s; }
-
-      .eyebrow {
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        margin: 0;
-        color: var(--accent);
-        font-family: var(--mono);
-        font-size: 12px;
-        letter-spacing: 0.2em;
-        text-transform: uppercase;
-      }
-
-      .dot {
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        background: var(--accent);
-        box-shadow: 0 0 12px var(--accent);
-        animation: pulse 1.6s ease-in-out infinite;
-      }
-
-      h1 {
-        margin: 20px 0 14px;
-        font-size: clamp(36px, 8vw, 68px);
-        font-weight: 700;
-        line-height: 1.02;
-        letter-spacing: -0.02em;
-      }
-
-      .desc {
-        margin: 0;
-        color: var(--muted);
-        font-size: 16px;
-        line-height: 1.7;
-      }
-
-      .target-box {
-        margin-top: 26px;
-        padding: 12px 14px;
-        border: 1px solid rgba(255, 255, 255, 0.07);
-        background: rgba(0, 0, 0, 0.34);
-        font-family: var(--mono);
-        font-size: 12px;
-        color: #c5cec0;
-        word-break: break-all;
-        transition: border-color 0.2s ease, background-color 0.2s ease;
-      }
-
-      .target-box:hover {
-        border-color: rgba(199, 243, 107, 0.24);
-        background: rgba(0, 0, 0, 0.46);
-      }
-
-      .target-label {
-        display: block;
-        margin-bottom: 4px;
-        color: var(--muted);
-        font-size: 10px;
-        letter-spacing: 0.16em;
-        text-transform: uppercase;
-      }
-
-      .progress-track {
-        position: relative;
-        height: 3px;
-        margin-top: 22px;
-        background: rgba(255, 255, 255, 0.08);
-        overflow: hidden;
-      }
-
-      .progress-bar {
-        position: absolute;
-        inset: 0 auto 0 0;
-        width: 44%;
-        background: linear-gradient(90deg, transparent, var(--accent), #e6ffad);
-        box-shadow: 0 0 12px var(--accent-glow);
-        animation: sweep 1.35s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-      }
-
-      .actions {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 16px;
-        margin-top: 28px;
-      }
-
-      .btn {
-        position: relative;
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        padding: 12px 22px;
-        background: var(--accent);
-        color: #090b0a;
-        font-family: var(--sans);
-        font-size: 15px;
-        font-weight: 700;
-        letter-spacing: 0.04em;
-        text-decoration: none;
-        border: 1px solid var(--accent);
-        overflow: hidden;
-        transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.18s ease, background-color 0.18s ease;
-      }
-
-      .btn::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.48) 50%, transparent 75%);
-        transform: translateX(-120%);
-        animation: btn-sheen 3.2s ease-in-out infinite;
-      }
-
-      .btn .arrow {
-        display: inline-block;
-        transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
-      }
-
-      .btn:hover,
-      .btn:focus-visible {
-        transform: translateY(-2px);
-        background: #d5fa82;
-        box-shadow: 0 6px 26px var(--accent-glow);
-        outline: none;
-      }
-
-      .btn:hover .arrow,
-      .btn:focus-visible .arrow {
-        transform: translateX(4px);
-      }
-
-      .btn:active {
-        transform: translateY(0) scale(0.98);
-      }
-
-      .hint {
-        color: var(--muted);
-        font-family: var(--mono);
-        font-size: 12px;
-        animation: blink-soft 2s ease-in-out infinite;
-      }
-
-      @keyframes card-enter {
-        from {
-          opacity: 0;
-          transform: translateY(18px) scale(0.975);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0) scale(1);
-        }
-      }
-
-      @keyframes fade-up {
-        from {
-          opacity: 0;
-          transform: translateY(12px);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
-      }
-
-      @keyframes reticle-lock {
-        from {
-          opacity: 0;
-          transform: scale(1.6);
-        }
-        to {
-          opacity: 1;
-          transform: scale(1);
-        }
-      }
-
-      @keyframes grid-drift {
-        from {
-          transform: translate3d(0, 0, 0);
-        }
-        to {
-          transform: translate3d(44px, 44px, 0);
-        }
-      }
-
-      @keyframes glow-breathe {
-        0%, 100% {
-          opacity: 0.75;
-        }
-        50% {
-          opacity: 1;
-        }
-      }
-
-      @keyframes scanline-sweep {
-        0% {
-          transform: translateY(-100%);
-          opacity: 0;
-        }
-        15% {
-          opacity: 1;
-        }
-        85% {
-          opacity: 1;
-        }
-        100% {
-          transform: translateY(420px);
-          opacity: 0;
-        }
-      }
-
-      @keyframes pulse {
-        0%, 100% {
-          opacity: 1;
-          transform: scale(1);
-        }
-        50% {
-          opacity: 0.4;
-          transform: scale(0.78);
-        }
-      }
-
-      @keyframes sweep {
-        0% {
-          transform: translateX(-110%);
-        }
-        100% {
-          transform: translateX(250%);
-        }
-      }
-
-      @keyframes btn-sheen {
-        0%, 60% {
-          transform: translateX(-120%);
-        }
-        100% {
-          transform: translateX(120%);
-        }
-      }
-
-      @keyframes blink-soft {
-        0%, 100% {
-          opacity: 0.9;
-        }
-        50% {
-          opacity: 0.45;
-        }
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        .bg-grid,
-        .bg-glow,
-        .card,
-        .card::before,
-        .card::after,
-        .corners::before,
-        .corners::after,
-        .scanline,
-        .stagger,
-        .dot,
-        .progress-bar,
-        .btn::after,
-        .hint {
-          animation: none !important;
-        }
-        .progress-bar {
-          width: 100%;
-        }
-      }
-    </style>
-  </head>
-  <body>
-    <div class="bg-grid" aria-hidden="true"></div>
-    <div class="bg-glow" aria-hidden="true"></div>
-    <main class="card" id="hud-card">
-      <div class="corners" aria-hidden="true"></div>
-      <div class="scanline" aria-hidden="true"></div>
-      <p class="eyebrow stagger stagger-1"><span class="dot" aria-hidden="true"></span>MW4GUNPACK // REDIRECT</p>
-      <h1 class="stagger stagger-2">正在前往枪包主页</h1>
-      <p class="desc stagger stagger-3">即将为你跳转至 Modern Warfare 4 TACZ GunPack 官方项目页面。</p>
-      <div class="target-box stagger stagger-4">
-        <span class="target-label">DESTINATION</span>
-        https://skydeps1459.github.io/Modern-Warfare-4-TACZ-Release/
-      </div>
-      <div class="progress-track stagger stagger-5" aria-hidden="true">
-        <div class="progress-bar"></div>
-      </div>
-      <div class="actions stagger stagger-6">
-        <a class="btn" id="redirect-link" href="https://skydeps1459.github.io/Modern-Warfare-4-TACZ-Release/">
-          立即前往主页 <span class="arrow" aria-hidden="true">→</span>
-        </a>
-        <span class="hint">AUTO-REDIRECTING...</span>
-      </div>
-    </main>
-    <script>
-      const card = document.getElementById("hud-card");
-      if (card && window.matchMedia("(pointer: fine)").matches && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        window.addEventListener("pointermove", (e) => {
-          const rx = ((e.clientY / window.innerHeight) - 0.5) * -4;
-          const ry = ((e.clientX / window.innerWidth) - 0.5) * 4;
-          card.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
-        });
-      }
-
-      const target = new URL("https://skydeps1459.github.io/Modern-Warfare-4-TACZ-Release/");
-      target.search = window.location.search;
-      target.hash = window.location.hash;
-      const link = document.getElementById("redirect-link");
-      if (link) link.href = target.href;
-      window.location.replace(target.href);
-    </script>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>通知 — 使命召唤：现代战争附属包（Modern Warfare 4）</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b0e12;
+      --panel: #12171f;
+      --border: #252e3d;
+      --accent: #c7f36b;
+      --text: #eef2f7;
+      --muted: #9aa7b8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: radial-gradient(circle at top, #161e29 0%, var(--bg) 62%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    main {
+      width: min(640px, 100%);
+      padding: 36px 32px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .tag {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #0b0e12;
+      background: var(--accent);
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+    h1 {
+      margin: 0 0 18px;
+      font-size: 22px;
+      line-height: 1.4;
+    }
+    p {
+      margin: 0 0 14px;
+      font-size: 16px;
+      line-height: 1.75;
+      color: var(--text);
+    }
+    p.thanks {
+      margin-top: 20px;
+      margin-bottom: 0;
+      color: var(--muted);
+    }
+    .qq-box {
+      margin: 20px 0 4px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: rgba(199, 243, 107, 0.08);
+      border: 1px solid rgba(199, 243, 107, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .qq-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    button {
+      cursor: pointer;
+      border: 1px solid var(--accent);
+      background: transparent;
+      color: var(--accent);
+      border-radius: 8px;
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    button:hover {
+      background: var(--accent);
+      color: #0b0e12;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <span class="tag">NOTICE / 服务迁移公告</span>
+    <h1>使命召唤：现代战争附属包（Modern Warfare 4）</h1>
+    <p>为防止枪包被盗用做粪作，即日起不再提供github的主站路由以及仓库下载</p>
+    <p>后续更新将会转移至夸克网盘和Q群：<strong>956711464</strong></p>
+    <div class="qq-box">
+      <span>官方更新通知 Q 群：<span class="qq-num">956711464</span></span>
+      <button type="button" onclick="navigator.clipboard?.writeText('956711464').then(()=>{this.textContent='已复制'})">复制群号</button>
+    </div>
+    <p class="thanks">感谢您对使命召唤：现代战争附属包的支持！</p>
+  </main>
+</body>
 </html>
